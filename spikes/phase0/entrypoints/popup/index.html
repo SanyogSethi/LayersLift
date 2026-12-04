@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LayersLift Phase 0 Popup</title>
+    <style>
+      body {
+        width: 350px;
+        max-height: 580px;
+        overflow-y: auto;
+        margin: 0;
+        padding: 12px;
+        background: #f5f5f0;
+        color: #2f2a24;
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        font-size: 13px;
+        box-sizing: border-box;
+      }
+      h1 {
+        font-size: 16px;
+        margin: 0 0 10px;
+      }
+      section {
+        background: #fdfcf9;
+        border: 1px solid #c2a68c;
+        border-radius: 12px;
+        padding: 10px;
+        margin-bottom: 10px;
+      }
+      h2 {
+        font-size: 13px;
+        margin: 0 0 8px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 6px;
+      }
+      button,
+      select,
+      input {
+        min-height: 36px;
+        border-radius: 8px;
+        border: 1px solid #8f755c;
+        padding: 6px 10px;
+        font-size: 12px;
+        box-sizing: border-box;
+      }
+      button {
+        background: #fdfcf9;
+        color: #2f2a24;
+        cursor: pointer;
+      }
+      button.primary {
+        background: #527760;
+        color: #fdfcf9;
+        border-color: #527760;
+      }
+      input[type='text'] {
+        width: 100%;
+        margin-bottom: 6px;
+      }
+      pre {
+        margin: 6px 0 0;
+        padding: 6px;
+        background: #e6d8c3;
+        border-radius: 6px;
+        font-size: 11px;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>LayersLift Phase 0 Spikes</h1>
+
+    <section>
+      <h2>Spike 1: Lifecycle &amp; Permissions</h2>
+      <div class="row">
+        <button id="s1-req-notif" type="button">Request notifications</button>
+        <button id="s1-req-site" type="button">Request example.com</button>
+        <button id="s1-revoke-notif" type="button">Revoke extras</button>
+      </div>
+      <div class="row">
+        <button id="s1-enable-script" class="primary" type="button">Enable dynamic script</button>
+        <button id="s1-disable-script" type="button">Disable &amp; clean tabs</button>
+      </div>
+      <div class="row">
+        <button id="s1-sched-alarm" type="button">Start alarm</button>
+        <button id="s1-clear-alarm" type="button">Clear alarm</button>
+        <button id="s1-refresh" type="button">Refresh</button>
+      </div>
+      <pre id="s1-output">Loading...</pre>
+    </section>
+
+    <section>
+      <h2>Spike 3: Side Panel</h2>
+      <div class="row">
+        <button id="s3-open-panel" class="primary" type="button">Open Side Panel</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Spike 4: Translator &amp; LanguageDetector</h2>
+      <label for="s4-text">Text to translate</label>
+      <input id="s4-text" type="text" value="Hello world from LayersLift" />
+      <div class="row">
+        <label for="s4-source">From</label>
+        <select id="s4-source">
+          <option value="auto">Auto-detect (before click)</option>
+          <option value="en" selected>English (en)</option>
+          <option value="es">Spanish (es)</option>
+          <option value="fr">French (fr)</option>
+          <option value="de">German (de)</option>
+          <option value="hi">Hindi (hi)</option>
+        </select>
+        <label for="s4-target">To</label>
+        <select id="s4-target">
+          <option value="hi" selected>Hindi (hi)</option>
+          <option value="es">Spanish (es)</option>
+          <option value="fr">French (fr)</option>
+          <option value="de">German (de)</option>
+          <option value="ja">Japanese (ja)</option>
+          <option value="pt">Portuguese (pt)</option>
+        </select>
+      </div>
+      <div id="s4-detected" class="row"></div>
+      <div class="row">
+        <button id="s4-probe" type="button">Probe contexts</button>
+        <button id="s4-translate" class="primary" type="button">Translate</button>
+        <button id="s4-retry" type="button" hidden>Retry</button>
+      </div>
+      <progress id="s4-progress" max="100" value="0" hidden></progress>
+      <pre id="s4-output">Not probed yet.</pre>
+      <pre id="s4-help" hidden></pre>
+    </section>
+
+    <section>
+      <h2>Spike 5: EyeDropper</h2>
+      <div class="row">
+        <button id="s5-pick-popup" class="primary" type="button">Pick colour (Popup)</button>
+        <button id="s5-open-detached" type="button">Open detached window</button>
+      </div>
+      <pre id="s5-output">No pick yet.</pre>
+    </section>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

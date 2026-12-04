@@ -1,0 +1,222 @@
+{
+  "license": "MIT (LayersLift Original Ruleset)",
+  "rules": [
+    {
+      "id": "react",
+      "name": "React",
+      "category": "Framework",
+      "globals": [{ "key": "React", "versionPath": "version", "weight": 3 }],
+      "domProps": [
+        { "prefix": "__reactFiber$", "weight": 3 },
+        { "prefix": "__reactContainer$", "weight": 3 },
+        { "prefix": "__reactProps$", "weight": 3 },
+        { "prefix": "_reactRootContainer", "weight": 3 }
+      ],
+      "domSelectors": [{ "selector": "[data-reactroot]", "weight": 2 }],
+      "scripts": [
+        { "pattern": "react-dom", "weight": 3 },
+        { "pattern": "react.production", "weight": 3 },
+        { "pattern": "/react@", "weight": 2 }
+      ]
+    },
+    {
+      "id": "nextjs",
+      "name": "Next.js",
+      "category": "Framework",
+      "globals": [{ "key": "__NEXT_DATA__", "weight": 3 }],
+      "domSelectors": [
+        { "selector": "#__next", "weight": 2 },
+        { "selector": "script#__NEXT_DATA__", "weight": 3 }
+      ],
+      "scripts": [{ "pattern": "/_next/static/", "weight": 3 }],
+      "meta": [{ "name": "next-head-count", "pattern": "", "weight": 2 }]
+    },
+    {
+      "id": "vue",
+      "name": "Vue.js",
+      "category": "Framework",
+      "globals": [
+        { "key": "Vue", "versionPath": "version", "weight": 3 },
+        { "key": "__VUE__", "weight": 3 }
+      ],
+      "domProps": [
+        { "prefix": "__vue_app__", "weight": 3 },
+        { "prefix": "__vue__", "weight": 3 },
+        { "prefix": "__vueParentComponent", "weight": 3 }
+      ],
+      "scripts": [
+        { "pattern": "vue.runtime", "weight": 3 },
+        { "pattern": "vue.global", "weight": 3 },
+        { "pattern": "/vue@", "weight": 2 }
+      ]
+    },
+    {
+      "id": "nuxt",
+      "name": "Nuxt",
+      "category": "Framework",
+      "globals": [
+        { "key": "__NUXT__", "weight": 3 },
+        { "key": "$nuxt", "weight": 3 }
+      ],
+      "domSelectors": [{ "selector": "#__nuxt", "weight": 2 }],
+      "scripts": [{ "pattern": "/_nuxt/", "weight": 3 }],
+      "meta": [{ "name": "generator", "pattern": "nuxt", "weight": 3 }]
+    },
+    {
+      "id": "angular",
+      "name": "Angular",
+      "category": "Framework",
+      "globals": [
+        { "key": "ng", "weight": 2 },
+        { "key": "angular", "versionPath": "version.full", "weight": 3 }
+      ],
+      "domSelectors": [
+        { "selector": "[ng-version]", "weight": 3 },
+        { "selector": "app-root", "weight": 1 }
+      ],
+      "scripts": [{ "pattern": "angular", "weight": 2 }]
+    },
+    {
+      "id": "svelte",
+      "name": "Svelte",
+      "category": "Framework",
+      "globals": [{ "key": "__svelte", "weight": 3 }],
+      "domProps": [{ "prefix": "__svelte_meta", "weight": 3 }],
+      "domSelectors": [{ "selector": "[class*=\"svelte-\"]", "weight": 1 }]
+    },
+    {
+      "id": "astro",
+      "name": "Astro",
+      "category": "Framework",
+      "domSelectors": [
+        { "selector": "astro-island", "weight": 3 },
+        { "selector": "[data-astro-cid]", "weight": 2 }
+      ],
+      "scripts": [{ "pattern": "/_astro/", "weight": 3 }],
+      "meta": [{ "name": "generator", "pattern": "astro", "weight": 3 }]
+    },
+    {
+      "id": "remix",
+      "name": "Remix",
+      "category": "Framework",
+      "globals": [{ "key": "__remixContext", "weight": 3 }]
+    },
+    {
+      "id": "gatsby",
+      "name": "Gatsby",
+      "category": "Framework",
+      "globals": [{ "key": "___gatsby", "weight": 3 }],
+      "domSelectors": [{ "selector": "#___gatsby", "weight": 3 }],
+      "meta": [{ "name": "generator", "pattern": "gatsby", "weight": 3 }]
+    },
+    {
+      "id": "vite",
+      "name": "Vite",
+      "category": "Build tool",
+      "scripts": [
+        { "pattern": "/@vite/client", "weight": 3 },
+        { "pattern": "/@react-refresh", "weight": 2 },
+        { "pattern": "vite", "weight": 1 }
+      ]
+    },
+    {
+      "id": "jquery",
+      "name": "jQuery",
+      "category": "UI library",
+      "globals": [{ "key": "jQuery", "versionPath": "fn.jquery", "weight": 3 }],
+      "scripts": [{ "pattern": "jquery", "weight": 2 }]
+    },
+    {
+      "id": "alpine",
+      "name": "Alpine.js",
+      "category": "UI library",
+      "globals": [{ "key": "Alpine", "versionPath": "version", "weight": 3 }],
+      "domSelectors": [{ "selector": "[x-data]", "weight": 2 }],
+      "scripts": [{ "pattern": "alpinejs", "weight": 3 }]
+    },
+    {
+      "id": "htmx",
+      "name": "htmx",
+      "category": "UI library",
+      "globals": [{ "key": "htmx", "versionPath": "version", "weight": 3 }],
+      "domSelectors": [
+        { "selector": "[hx-get]", "weight": 2 },
+        { "selector": "[hx-post]", "weight": 2 }
+      ],
+      "scripts": [{ "pattern": "htmx", "weight": 2 }]
+    },
+    {
+      "id": "tailwind",
+      "name": "Tailwind CSS",
+      "category": "CSS framework",
+      "domSelectors": [
+        { "selector": "style[data-vite-dev-id*=\"tailwind\"]", "weight": 3 },
+        { "selector": "link[href*=\"tailwind\"]", "weight": 3 }
+      ],
+      "scripts": [{ "pattern": "cdn.tailwindcss.com", "weight": 3 }]
+    },
+    {
+      "id": "bootstrap",
+      "name": "Bootstrap",
+      "category": "CSS framework",
+      "globals": [{ "key": "bootstrap", "weight": 3 }],
+      "domSelectors": [{ "selector": "link[href*=\"bootstrap\"]", "weight": 2 }],
+      "scripts": [{ "pattern": "bootstrap", "weight": 2 }]
+    },
+    {
+      "id": "wordpress",
+      "name": "WordPress",
+      "category": "Content system",
+      "globals": [{ "key": "wp", "weight": 2 }],
+      "domSelectors": [{ "selector": "link[href*=\"wp-content\"]", "weight": 3 }],
+      "scripts": [
+        { "pattern": "/wp-content/", "weight": 3 },
+        { "pattern": "/wp-includes/", "weight": 3 }
+      ],
+      "meta": [{ "name": "generator", "pattern": "wordpress", "weight": 3 }]
+    },
+    {
+      "id": "shopify",
+      "name": "Shopify",
+      "category": "Content system",
+      "globals": [{ "key": "Shopify", "weight": 3 }],
+      "domSelectors": [{ "selector": "link[href*=\"cdn.shopify.com\"]", "weight": 3 }],
+      "scripts": [{ "pattern": "cdn.shopify.com", "weight": 3 }]
+    },
+    {
+      "id": "google-analytics",
+      "name": "Google Analytics / Tag Manager",
+      "category": "Analytics",
+      "globals": [
+        { "key": "gtag", "weight": 3 },
+        { "key": "google_tag_manager", "weight": 3 },
+        { "key": "dataLayer", "weight": 2 }
+      ],
+      "scripts": [
+        { "pattern": "googletagmanager.com/gtag/js", "weight": 3 },
+        { "pattern": "googletagmanager.com/gtm.js", "weight": 3 },
+        { "pattern": "google-analytics.com", "weight": 3 }
+      ]
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "category": "Payments",
+      "globals": [{ "key": "Stripe", "weight": 3 }],
+      "scripts": [{ "pattern": "js.stripe.com", "weight": 3 }]
+    },
+    {
+      "id": "sentry",
+      "name": "Sentry",
+      "category": "Monitoring",
+      "globals": [
+        { "key": "__SENTRY__", "weight": 3 },
+        { "key": "Sentry", "weight": 2 }
+      ],
+      "scripts": [
+        { "pattern": "sentry-cdn.com", "weight": 3 },
+        { "pattern": "sentry", "weight": 1 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+code,
+pre,
+.ll-mono {
+  font-family: var(--font-mono);
+}
+
+a {
+  color: var(--sage-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--sage-text);
+  outline-offset: 2px;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: var(--sage);
+}
+
+.ll-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--control-border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.ll-btn:hover:not(:disabled) {
+  background: var(--beige);
+}
+
+.ll-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ll-btn-primary {
+  background: var(--sage-strong);
+  color: var(--surface);
+  border-color: var(--sage-strong);
+}
+
+.ll-btn-primary:hover:not(:disabled) {
+  background: var(--sage-text);
+  border-color: var(--sage-text);
+}
+
+.ll-btn-danger {
+  background: var(--surface);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.ll-btn-danger:hover:not(:disabled) {
+  background: #f9ebe8;
+}
+
+.ll-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--control-border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+
+.ll-card {
+  background: var(--surface);
+  border: 1px solid var(--tan);
+  border-radius: var(--radius-card);
+  padding: var(--space-4);
+}
+
+.ll-notice {
+  background: var(--beige);
+  border: 1px solid var(--tan);
+  border-radius: var(--radius-control);
+  padding: var(--space-3);
+  color: var(--ink);
+}
+
+.ll-notice-danger {
+  background: #f9ebe8;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.ll-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-control);
+  background: var(--beige);
+  border: 1px solid var(--tan);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.ll-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--tan);
+  background: var(--paper);
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ll-badge-on {
+  background: var(--beige);
+  border-color: var(--sage);
+  color: var(--sage-text);
+}
+
+.ll-badge-danger {
+  background: #f9ebe8;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.ll-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 52px;
+  min-height: 44px;
+  padding: 8px 2px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.ll-switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ll-switch-track {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--tan);
+  transition: background-color 120ms ease;
+}
+
+.ll-switch[aria-checked='true'] .ll-switch-track {
+  background: var(--sage);
+}
+
+.ll-switch-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface);
+  transition: transform 120ms ease;
+}
+
+.ll-switch[aria-checked='true'] .ll-switch-thumb {
+  transform: translateX(20px);
+}
+
+.ll-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(47, 42, 36, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  z-index: 1000;
+}
+
+.ll-dialog {
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  border: 1px solid var(--tan);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+  box-shadow: 0 12px 32px rgba(47, 42, 36, 0.22);
+}
+
+.ll-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Dashboard layout */
+.ll-dashboard {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+}
+
+.ll-sidebar {
+  background: var(--beige);
+  border-right: 1px solid var(--tan);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.ll-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ll-nav-btn {
+  justify-content: flex-start;
+  width: 100%;
+  background: transparent;
+  border-color: transparent;
+}
+
+.ll-nav-btn[aria-current='page'] {
+  background: var(--surface);
+  border-color: var(--tan);
+  font-weight: 600;
+}
+
+.ll-main {
+  padding: var(--space-6);
+  max-width: 1120px;
+}
+
+.ll-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.ll-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+@media (max-width: 960px) {
+  .ll-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .ll-dashboard {
+    grid-template-columns: 1fr;
+  }
+  .ll-sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--tan);
+  }
+  .ll-grid-3,
+  .ll-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Popup layout (360 x 600 max) */
+.ll-popup {
+  width: 360px;
+  max-width: 100%;
+  max-height: 600px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.ll-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ll-filter-btn {
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+/* Sidepanel layout */
+.ll-sidepanel {
+  min-height: 100vh;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}

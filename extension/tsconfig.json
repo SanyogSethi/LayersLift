@@ -1,0 +1,21 @@
+{
+  "extends": "./.wxt/tsconfig.json",
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "exactOptionalPropertyTypes": true,
+    "jsx": "react-jsx"
+  },
+  "include": [
+    "./.wxt/wxt.d.ts",
+    "./entrypoints/**/*",
+    "./core/**/*",
+    "./modules/**/*",
+    "./ui/**/*",
+    "./tests/**/*",
+    "./wxt.config.ts",
+    "./vitest.config.ts",
+    "./playwright.config.ts"
+  ]
+}
